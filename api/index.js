@@ -1,9 +1,9 @@
 import { fetchStats } from "../lib/fetchStats.js";
-import { renderCard, renderError } from "../lib/renderCard.js";
+import { renderCard, renderError, resolveTheme } from "../lib/renderCard.js";
 
 export default async function handler(req, res) {
   const user = String(req.query.user ?? "");
-  const theme = req.query.theme === "light" ? "light" : "dark";
+  const theme = resolveTheme(String(req.query.theme ?? "dark"));
 
   res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
 
